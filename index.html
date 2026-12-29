@@ -7,21 +7,23 @@
 <meta name="description" content="Jeff membuat aplikasi dan website, semuanya dikerjakan dari HP.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://realryy.my.id/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4ed8'/%3E%3Ctext x='16' y='23' font-size='20' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EJ%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Jeff · Pembuat aplikasi dan website">
 <meta property="og:description" content="Jeff membuat aplikasi dan website, semuanya dikerjakan dari HP.">
 <meta property="og:url" content="https://realryy.my.id/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
 <div class="wrap">
 
   <header class="hero">
-    <h1>Jeff</h1>
-    <p class="tagline">Membuat aplikasi dan website, semuanya dikerjakan dari HP.</p>
+    <p class="kicker">Jeff</p>
+    <h1>Membuat aplikasi dan website, semuanya dikerjakan dari HP.</h1>
     <nav aria-label="Bagian halaman">
       <a href="#proyek">Proyek</a>
       <a href="#tentang">Tentang</a>
@@ -30,40 +32,35 @@
   </header>
 
   <main>
-    <section id="proyek">
+    <section id="proyek" class="reveal">
       <h2>Proyek</h2>
 
-      <article class="kartu">
-        <h3>Kharian</h3>
-        <p>Aplikasi catatan kegiatan harian dengan alarm. Bisa dipakai di browser atau dipasang sebagai APK Android.</p>
-        <div class="aksi">
-          <a class="tombol" href="URL_HALAMAN_UNDUH_KHARIAN" target="_blank" rel="noopener">Halaman unduh Kharian</a>
-        </div>
-      </article>
-
-      <article class="kartu">
+      <article class="kartu reveal">
         <h3>uangku</h3>
+        <p class="meta">Versi 1.0 · Oktober 2026</p>
         <p>Pencatat keuangan pribadi. Data tersimpan di perangkat dan tidak dikirim ke server. Bisa dipakai di browser atau dipasang sebagai APK Android.</p>
-        <div class="aksi">
-          <a class="tombol" href="https://uangku-apk.netlify.app/" target="_blank" rel="noopener">Halaman unduh uangku</a>
-        </div>
+        <a class="tombol" href="https://uangku-apk.netlify.app/" target="_blank" rel="noopener">Unduh uangku</a>
       </article>
 
-      <article class="kartu">
+      <article class="kartu reveal">
         <h3>Website ini</h3>
-        <p>HTML dan CSS sederhana, dipublikasikan lewat GitHub Pages.</p>
+        <p class="meta">HTML · CSS · GitHub Pages</p>
+        <p>Dibuat dengan HTML dan CSS sederhana, lalu dipublikasikan lewat GitHub Pages.</p>
       </article>
     </section>
 
-    <section id="tentang">
+    <section id="tentang" class="reveal">
       <h2>Tentang</h2>
       <p>Saya membuat aplikasi dan website dengan HP sebagai alat utama. Saya suka mengerjakan hal-hal yang bermanfaat dan bisa langsung dipakai orang lain.</p>
     </section>
 
-    <section id="kontak">
+    <section id="kontak" class="reveal">
       <h2>Kontak</h2>
       <p>Untuk pertanyaan, kerja sama, atau masukan, kirim email ke:</p>
       <a class="email" href="mailto:monvers.id@gmail.com">monvers.id@gmail.com</a>
+      <p class="sosial">
+        <a href="https://github.com/real-ryy" target="_blank" rel="noopener">GitHub</a>
+      </p>
     </section>
   </main>
 
@@ -72,5 +69,27 @@
   </footer>
 
 </div>
+
+<script>
+  const elemen = document.querySelectorAll(".reveal");
+  const tampilkanSemua = () => elemen.forEach((el) => el.classList.add("terlihat"));
+
+  if ("IntersectionObserver" in window) {
+    const pengamat = new IntersectionObserver((entri) => {
+      entri.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("terlihat");
+          pengamat.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    elemen.forEach((el) => pengamat.observe(el));
+  } else {
+    tampilkanSemua();
+  }
+
+  // Cadangan: jika animasi scroll tidak berjalan, konten tetap tampil setelah 2,5 detik
+  setTimeout(tampilkanSemua, 2500);
+</script>
 </body>
 </html>
