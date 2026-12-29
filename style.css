@@ -4,26 +4,19 @@
   --mute: #5c5c5a;
   --rule: #cfcfcb;
   --accent: #2140c4;
-  --font: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --accent-teks: #ffffff;
+  --font: "Schibsted Grotesk", Arial, Helvetica, sans-serif;
   color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0f0f0e;
-    --ink: #ecebe6;
-    --mute: #8d8d88;
-    --rule: #2a2a28;
-    --accent: #8fa5ff;
-    color-scheme: dark;
-  }
 }
 
 *,
 *::before,
 *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
 
 body {
   margin: 0;
@@ -36,15 +29,15 @@ body {
 }
 
 .wrap {
-  max-width: 34rem;
+  max-width: 544px;
   margin: 0 auto;
-  padding: clamp(48px, 12vh, 104px) 22px 40px;
+  padding: 64px 22px 40px;
 }
 
 /* Header */
 h1 {
   margin: 0;
-  font-size: clamp(4rem, 22vw, 6.5rem);
+  font-size: 96px;
   font-weight: 800;
   letter-spacing: -0.05em;
   line-height: 0.9;
@@ -52,10 +45,10 @@ h1 {
 
 .lede {
   margin: 22px 0 0;
-  font-size: 1.3rem;
+  font-size: 21px;
   line-height: 1.4;
   font-weight: 500;
-  max-width: 20em;
+  max-width: 340px;
 }
 
 nav {
@@ -66,7 +59,7 @@ nav {
   font-size: 16px;
 }
 
-/* Links: underline only, no pill buttons */
+/* Tautan: garis bawah saja */
 a {
   color: var(--accent);
   text-decoration: underline;
@@ -84,7 +77,7 @@ a:focus-visible {
 
 nav a { color: var(--ink); }
 
-/* Sections: separated by rules, not boxes */
+/* Bagian: dipisah garis */
 main { margin-top: 56px; }
 
 section {
@@ -96,25 +89,26 @@ section + section { margin-top: 40px; }
 
 h2 {
   margin: 0 0 18px;
-  font-size: 1rem;
+  font-size: 16px;
   font-weight: 700;
 }
 
-section p { margin: 0 0 12px; max-width: 36em; }
+section p { margin: 0 0 12px; max-width: 580px; }
 
-/* Projects: rows in a list */
+/* Proyek: baris dalam daftar */
 .proyek {
   border-top: 1px solid var(--rule);
   padding: 20px 0 22px;
 }
 
-.proyek:first-of-type { border-top: 0; padding-top: 0; }
-
-.proyek + .proyek { border-top: 1px solid var(--rule); }
+.proyek:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
 
 h3 {
   margin: 0 0 6px;
-  font-size: 1.4rem;
+  font-size: 22px;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
@@ -123,9 +117,26 @@ h3 {
 
 .teks-aksi { font-weight: 500; }
 
+/* Tombol unduh */
+.tombol {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--accent-teks);
+  padding: 12px 18px;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 0;
+}
+
+.tombol:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .email {
   display: inline-block;
-  font-size: 1.15rem;
+  font-size: 18px;
   font-weight: 500;
   word-break: break-all;
 }
