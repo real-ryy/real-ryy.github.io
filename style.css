@@ -1,70 +1,139 @@
 :root {
-  --latar: #f7f7f4;
-  --teks: #1d2421;
-  --redup: #5f6b66;
-  --aksen: #0f766e;
-  --kartu: #ffffff;
-  --garis: #e2e6e1;
+  --bg: #eeeeec;
+  --ink: #151515;
+  --mute: #5c5c5a;
+  --rule: #cfcfcb;
+  --accent: #2140c4;
+  --font: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light;
 }
+
 @media (prefers-color-scheme: dark) {
   :root {
-    --latar: #111513;
-    --teks: #eaf0ec;
-    --redup: #9aa6a0;
-    --aksen: #4fd1bf;
-    --kartu: #1b211e;
-    --garis: #2c3530;
+    --bg: #0f0f0e;
+    --ink: #ecebe6;
+    --mute: #8d8d88;
+    --rule: #2a2a28;
+    --accent: #8fa5ff;
+    color-scheme: dark;
   }
 }
-* { box-sizing: border-box; }
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  line-height: 1.6;
-  color: var(--teks);
-  background: var(--latar);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.55;
+  font-weight: 400;
 }
-.hero {
-  padding: 56px 20px 32px;
-  max-width: 720px;
+
+.wrap {
+  max-width: 34rem;
   margin: 0 auto;
+  padding: clamp(48px, 12vh, 104px) 22px 40px;
 }
-.label { color: var(--redup); margin: 0; font-size: 14px; }
-h1 { font-size: 48px; margin: 4px 0 8px; color: var(--aksen); }
-.tagline { font-size: 18px; margin: 0 0 20px; }
-nav a { margin-right: 16px; color: var(--aksen); text-decoration: none; font-weight: 600; }
-main { max-width: 720px; margin: 0 auto; padding: 0 20px; }
-section { padding: 24px 0; border-top: 1px solid var(--garis); }
-h2 { font-size: 22px; margin: 0 0 12px; }
-h3 { font-size: 18px; margin: 0 0 8px; }
-.kartu {
-  background: var(--kartu);
-  border: 1px solid var(--garis);
-  border-radius: 14px;
-  padding: 18px;
-  margin-bottom: 14px;
+
+/* Header */
+h1 {
+  margin: 0;
+  font-size: clamp(4rem, 22vw, 6.5rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
 }
-.kartu p { margin: 0 0 8px; color: var(--redup); }
-.aksi { margin-top: 12px !important; }
-.tombol {
+
+.lede {
+  margin: 22px 0 0;
+  font-size: 1.3rem;
+  line-height: 1.4;
+  font-weight: 500;
+  max-width: 20em;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 28px;
+  font-size: 16px;
+}
+
+/* Links: underline only, no pill buttons */
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+a:hover { text-decoration-thickness: 2px; }
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+nav a { color: var(--ink); }
+
+/* Sections: separated by rules, not boxes */
+main { margin-top: 56px; }
+
+section {
+  border-top: 1px solid var(--rule);
+  padding: 24px 0 8px;
+}
+
+section + section { margin-top: 40px; }
+
+h2 {
+  margin: 0 0 18px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+section p { margin: 0 0 12px; max-width: 36em; }
+
+/* Projects: rows in a list */
+.proyek {
+  border-top: 1px solid var(--rule);
+  padding: 20px 0 22px;
+}
+
+.proyek:first-of-type { border-top: 0; padding-top: 0; }
+
+.proyek + .proyek { border-top: 1px solid var(--rule); }
+
+h3 {
+  margin: 0 0 6px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.proyek p { color: var(--mute); margin-bottom: 14px; }
+
+.teks-aksi { font-weight: 500; }
+
+.email {
   display: inline-block;
-  background: var(--aksen);
-  color: #ffffff;
-  padding: 10px 16px;
-  border-radius: 10px;
-  text-decoration: none;
-  font-weight: 600;
+  font-size: 1.15rem;
+  font-weight: 500;
+  word-break: break-all;
 }
-.tombol.kedua {
-  background: transparent;
-  color: var(--aksen);
-  border: 1px solid var(--aksen);
-}
+
 footer {
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 24px 20px 48px;
-  color: var(--redup);
+  margin-top: 72px;
   font-size: 14px;
-  border-top: 1px solid var(--garis);
+  color: var(--mute);
 }
+
+footer p { margin: 0; }
