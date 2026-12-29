@@ -1,11 +1,11 @@
 :root {
-  --bg: #eeeeec;
-  --ink: #151515;
-  --mute: #5c5c5a;
-  --rule: #cfcfcb;
-  --accent: #2140c4;
-  --accent-teks: #ffffff;
-  --font: "Schibsted Grotesk", Arial, Helvetica, sans-serif;
+  --latar: #f7f7f4;
+  --teks: #1d2421;
+  --redup: #5f6b66;
+  --aksen: #0f766e;
+  --kartu: #ffffff;
+  --garis: #e2e6e1;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   color-scheme: light;
 }
 
@@ -20,131 +20,133 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--ink);
+  background: var(--latar);
+  color: var(--teks);
   font-family: var(--font);
-  font-size: 17px;
-  line-height: 1.55;
-  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
 }
 
 .wrap {
-  max-width: 544px;
+  max-width: 720px;
   margin: 0 auto;
-  padding: 64px 22px 40px;
+  padding: 0 20px;
 }
 
-/* Header */
-h1 {
+/* Hero */
+.hero {
+  padding: 56px 0 32px;
+}
+
+.hero h1 {
   margin: 0;
-  font-size: 96px;
-  font-weight: 800;
-  letter-spacing: -0.05em;
-  line-height: 0.9;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--aksen);
 }
 
-.lede {
-  margin: 22px 0 0;
-  font-size: 21px;
-  line-height: 1.4;
-  font-weight: 500;
-  max-width: 340px;
+.tagline {
+  margin: 8px 0 20px;
+  font-size: 18px;
+  color: var(--teks);
 }
 
 nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 22px;
-  margin-top: 28px;
-  font-size: 16px;
+  gap: 8px 16px;
 }
 
-/* Tautan: garis bawah saja */
-a {
-  color: var(--accent);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
+nav a {
+  color: var(--aksen);
+  font-weight: 600;
+  text-decoration: none;
 }
 
-a:hover { text-decoration-thickness: 2px; }
+nav a:hover { text-decoration: underline; }
 
-a:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 2px;
-}
-
-nav a { color: var(--ink); }
-
-/* Bagian: dipisah garis */
-main { margin-top: 56px; }
+/* Bagian */
+main { padding-top: 8px; }
 
 section {
-  border-top: 1px solid var(--rule);
-  padding: 24px 0 8px;
+  padding: 24px 0;
+  border-top: 1px solid var(--garis);
 }
 
-section + section { margin-top: 40px; }
+section + section { margin-top: 8px; }
 
 h2 {
-  margin: 0 0 18px;
-  font-size: 16px;
-  font-weight: 700;
-}
-
-section p { margin: 0 0 12px; max-width: 580px; }
-
-/* Proyek: baris dalam daftar */
-.proyek {
-  border-top: 1px solid var(--rule);
-  padding: 20px 0 22px;
-}
-
-.proyek:first-of-type {
-  border-top: 0;
-  padding-top: 0;
-}
-
-h3 {
-  margin: 0 0 6px;
+  margin: 0 0 12px;
   font-size: 22px;
   font-weight: 700;
-  letter-spacing: -0.02em;
 }
 
-.proyek p { color: var(--mute); margin-bottom: 14px; }
+section p { margin: 0 0 12px; }
 
-.teks-aksi { font-weight: 500; }
+/* Kartu proyek */
+.kartu {
+  background: var(--kartu);
+  border: 1px solid var(--garis);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 14px;
+}
 
-/* Tombol unduh */
+.kartu h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.kartu p {
+  margin: 0 0 8px;
+  color: var(--redup);
+}
+
+.aksi { margin-top: 12px; }
+
+/* Tombol */
 .tombol {
   display: inline-block;
-  background: var(--accent);
-  color: var(--accent-teks);
-  padding: 12px 18px;
-  font-size: 16px;
-  font-weight: 700;
+  background: var(--aksen);
+  color: #ffffff;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 600;
   text-decoration: none;
-  border: 0;
+  border: 1px solid var(--aksen);
 }
 
-.tombol:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.tombol:hover { filter: brightness(1.08); }
+
+.tombol:focus-visible,
+nav a:focus-visible,
+.email:focus-visible {
+  outline: 2px solid var(--aksen);
+  outline-offset: 3px;
 }
 
 .email {
   display: inline-block;
-  font-size: 18px;
-  font-weight: 500;
+  color: var(--aksen);
+  font-weight: 600;
   word-break: break-all;
+  text-decoration: none;
+  border: 1px solid var(--aksen);
+  border-radius: 10px;
+  padding: 10px 16px;
 }
 
+.email:hover { background: var(--aksen); color: #ffffff; }
+
 footer {
-  margin-top: 72px;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+  color: var(--redup);
   font-size: 14px;
-  color: var(--mute);
+  border-top: 1px solid var(--garis);
 }
 
 footer p { margin: 0; }
